@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>教師研習回饋 ‧ 勇者大冒險</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#140c2e;--bg2:#24164f;--bg3:#33236b;--gold:#f7c948;--gold2:#c9971c;--parch:#f8ebc8;--parch2:#ead59e;--ink:#3a2715;--red:#e5484d;--green:#3fbf68;--blue:#4c9bff;--purple:#7c4dff}
 *{box-sizing:border-box}
@@ -13,13 +13,13 @@ html,body{margin:0}
 body{min-height:100vh;font-family:'Noto Sans TC',system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at top,#3d2585 0%,var(--bg) 62%) fixed;line-height:1.6}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 20% 30%,#fff9,transparent),radial-gradient(1px 1px at 70% 20%,#fffa,transparent),radial-gradient(2px 2px at 40% 80%,#fff7,transparent),radial-gradient(1px 1px at 85% 60%,#fffb,transparent),radial-gradient(1.5px 1.5px at 10% 70%,#fff8,transparent),radial-gradient(1px 1px at 55% 45%,#fff9,transparent);background-size:320px 320px;animation:tw 3.5s infinite alternate}
 @keyframes tw{to{opacity:.45}}
-.pixel{font-family:'DotGothic16','Noto Sans TC',monospace;letter-spacing:.5px}
+.pixel{font-family:'Noto Sans TC',sans-serif;font-weight:700;letter-spacing:.5px}
 #app{max-width:860px;margin:0 auto;padding:22px 14px 120px}
 .center{text-align:center}
 .muted{opacity:.7;font-size:.9em}
 .panel{background:var(--bg2);border:4px solid #000;box-shadow:0 0 0 3px var(--gold),6px 6px 0 3px #0009;border-radius:4px;padding:18px 20px;margin:20px 0}
 .parch{background:linear-gradient(var(--parch),var(--parch2));color:var(--ink)}
-.btn{font-family:'DotGothic16','Noto Sans TC',sans-serif;font-size:17px;cursor:pointer;border:3px solid #000;background:var(--gold);color:#2a1a00;padding:9px 18px;border-radius:4px;box-shadow:inset -3px -3px 0 var(--gold2),3px 3px 0 #000;transition:transform .08s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn{font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:17px;cursor:pointer;border:3px solid #000;background:var(--gold);color:#2a1a00;padding:9px 18px;border-radius:4px;box-shadow:inset -3px -3px 0 var(--gold2),3px 3px 0 #000;transition:transform .08s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(1px);box-shadow:inset 3px 3px 0 var(--gold2)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -32,7 +32,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 /* 標題畫面 */
 .title-screen{text-align:center;padding-top:18px}
 .logo-sub{color:var(--gold);font-size:18px}
-.game-title{font-family:'DotGothic16','Noto Sans TC';font-size:clamp(26px,5.4vw,42px);color:var(--gold);text-shadow:3px 3px 0 #000,-1px -1px 0 #000;margin:10px 0 4px;animation:float 3s ease-in-out infinite;line-height:1.35}
+.game-title{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:clamp(26px,5.4vw,42px);color:var(--gold);text-shadow:3px 3px 0 #000,-1px -1px 0 #000;margin:10px 0 4px;animation:float 3s ease-in-out infinite;line-height:1.35}
 .game-sub{font-size:22px;color:#fff;text-shadow:2px 2px 0 #000}
 @keyframes float{50%{transform:translateY(-6px)}}
 .info{text-align:left;font-size:15px}
@@ -65,7 +65,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .path.done{background:var(--green)}
 .banner{text-align:center;margin:8px 0 4px}
 .banner .st{display:inline-block;background:var(--red);color:#fff;border:3px solid #000;padding:2px 16px;font-size:15px;box-shadow:3px 3px 0 #000}
-.banner h2{font-family:'DotGothic16','Noto Sans TC';font-size:28px;margin:10px 0 2px;color:var(--gold);text-shadow:2px 2px 0 #000}
+.banner h2{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:28px;margin:10px 0 2px;color:var(--gold);text-shadow:2px 2px 0 #000}
 .banner p{margin:0;opacity:.85}
 /* 題目 */
 .quest{background:linear-gradient(var(--parch),var(--parch2));color:var(--ink);border:4px solid #000;border-radius:4px;box-shadow:5px 5px 0 #0009;padding:16px 18px;margin:18px 0;position:relative}
@@ -73,7 +73,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .quest.miss{box-shadow:0 0 0 4px var(--red),5px 5px 0 #0009;animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .qhead{font-weight:700;font-size:17px;padding-right:28px}
-.qno{display:inline-block;background:var(--ink);color:var(--gold);font-family:'DotGothic16';font-size:13px;padding:1px 8px;border-radius:3px;margin-right:6px;vertical-align:2px}
+.qno{display:inline-block;background:var(--ink);color:var(--gold);font-family:'Noto Sans TC',sans-serif;font-size:13px;padding:1px 8px;border-radius:3px;margin-right:6px;vertical-align:2px}
 .req{color:var(--red);font-size:13px;margin-left:4px}
 .qdesc{font-size:14px;opacity:.75;margin-top:2px}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:12px}
@@ -87,7 +87,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .scale{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
 .scale .lb{font-size:13px;font-weight:700;opacity:.8}
 .gem{width:46px;height:46px;border:3px solid var(--ink);background:#fff8e6;border-radius:8px;transform:rotate(45deg);cursor:pointer;display:grid;place-items:center;transition:.12s;margin:4px}
-.gem span{transform:rotate(-45deg);font-family:'DotGothic16';font-size:18px;color:var(--ink)}
+.gem span{transform:rotate(-45deg);font-family:'Noto Sans TC',sans-serif;font-size:18px;color:var(--ink)}
 .gem:hover{background:#fff;transform:rotate(45deg) scale(1.08)}
 .gem.fill{background:#ffe08a}
 .gem.on{background:var(--gold);border-color:#000;box-shadow:0 0 12px #f7c948,3px 3px 0 #000}
@@ -109,7 +109,7 @@ textarea.inp{min-height:90px;resize:vertical}
 .admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .admin-head h2{color:var(--gold);margin:0;text-shadow:2px 2px 0 #000}
 .tabs{display:flex;gap:8px;margin-top:16px}
-.tab{flex:1;font-family:'DotGothic16','Noto Sans TC';font-size:17px;padding:10px;border:3px solid #000;background:var(--bg3);color:#fff;cursor:pointer;border-radius:4px 4px 0 0}
+.tab{flex:1;min-width:0;white-space:nowrap;font-family:'Noto Sans TC',sans-serif;font-size:17px;padding:10px;border:3px solid #000;background:var(--bg3);color:#fff;cursor:pointer;border-radius:4px 4px 0 0}
 .tab.on{background:var(--gold);color:#2a1a00}
 .panel label{display:block;font-size:14px;margin-top:10px;color:#e6dcff}
 .panel .inp{margin-top:4px;background:#fffdf5}
@@ -127,7 +127,7 @@ textarea.inp{min-height:90px;resize:vertical}
 .savebar .sp{flex:1}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
 .kpi{background:#1a1040;border:3px solid #000;border-radius:4px;padding:12px;text-align:center}
-.kpi b{display:block;font-family:'DotGothic16';font-size:34px;color:var(--gold)}
+.kpi b{display:block;font-family:'Noto Sans TC',sans-serif;font-size:34px;color:var(--gold)}
 .stat .qhead{color:#fff;padding:0}
 .bar-row{display:grid;grid-template-columns:minmax(110px,32%) 1fr 92px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .bar{height:22px;background:#0006;border:2px solid #000;border-radius:3px;overflow:hidden}
@@ -135,14 +135,14 @@ textarea.inp{min-height:90px;resize:vertical}
 .bar.gold i{background:linear-gradient(90deg,#e6a817,var(--gold))}
 .bv{text-align:right;font-variant-numeric:tabular-nums;opacity:.9}
 .avg{font-size:15px;margin:8px 0}
-.avg b{font-family:'DotGothic16';font-size:32px;color:var(--gold);margin-right:4px}
+.avg b{font-family:'Noto Sans TC',sans-serif;font-size:32px;color:var(--gold);margin-right:4px}
 .texts{margin:10px 0 0;padding:0;list-style:none;max-height:320px;overflow:auto}
 .texts li{background:#1a1040;border-left:4px solid var(--gold);padding:7px 10px;margin:6px 0;border-radius:2px;font-size:14px;white-space:pre-wrap}
 details{margin-top:8px;font-size:14px}
 summary{cursor:pointer;color:var(--gold)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#000;color:#fff;border:3px solid var(--gold);padding:10px 20px;border-radius:4px;font-size:15px;z-index:99;transition:.3s;max-width:90vw;text-align:center}
-#toast.show{transform:translateX(-50%) translateY(0)}
-@media(max-width:600px){.heroes{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr 70px}.bar-row .bar{grid-column:1/-1;grid-row:2}.node{width:36px;height:36px;font-size:16px}.path{width:14px}}
+#toast{line-height:1.5;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);opacity:0;visibility:hidden;background:#000;color:#fff;border:3px solid var(--gold);padding:10px 20px;border-radius:4px;font-size:15px;z-index:99;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+@media(max-width:600px){.tab{font-size:13px;padding:8px 2px}.heroes{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr 70px}.bar-row .bar{grid-column:1/-1;grid-row:2}.node{width:36px;height:36px;font-size:16px}.path{width:14px}}
 </style>
 </head>
 <body>
@@ -157,7 +157,38 @@ const GAS_URL = 'https://script.google.com/macros/s/AKfycbyiUEVRUzpQmAEn2ioNvxDi
 const LOCAL_PW = 'admin';
 
 const OTHER = '其他';
-const HEROES = [{e:'🧙',n:'智慧法師'},{e:'🛡️',n:'守護騎士'},{e:'🏹',n:'遊俠弓手'},{e:'🧚',n:'療癒精靈'}];
+/* ---------- 可線上編輯的提示文字（{變數} 會自動代入） ---------- */
+const TEXT_FIELDS = [
+  ['topBanner','標題畫面上方小字','⚔️ 教師研習回饋大冒險 ⚔️'],
+  ['chooseHero','選角提示','— 選擇你的勇者 —'],
+  ['heroes','勇者角色（每行：圖示 空格 名稱）','🧙 智慧法師\n🛡️ 守護騎士\n🏹 遊俠弓手\n🧚 療癒精靈',true],
+  ['startBtn','開始按鈕','▶ 開始冒險'],
+  ['pickHeroWarn','未選角色提示','🧭 請先選擇一位勇者！'],
+  ['closedMsg','問卷關閉公告','🚫 公會告示：本問卷目前已關閉填答'],
+  ['prevBtn','上一關按鈕','◀ 上一關'],
+  ['homeBtn','回首頁按鈕','🏠 回城鎮'],
+  ['nextBtn','下一關按鈕','前往下一關 ▶'],
+  ['submitBtn','送出按鈕','⚔️ 挑戰魔王・送出回饋'],
+  ['stageClear','過關提示　可用 {lv}','🎉 關卡完成！升級為 Lv.{lv}'],
+  ['missWarn','必填未完成提示　可用 {n}','⚠️ 還有 {n} 個必填任務未完成！'],
+  ['bossIcon','魔王圖示','🐉'],
+  ['battleMsg','送出中畫面　可用 {hero}','{hero}正在與魔王激戰中…'],
+  ['victoryTitle','通關標題','VICTORY！'],
+  ['victoryMsg','通關訊息　可用 {hero}','{hero}成功擊敗「研習回饋魔王」！'],
+  ['badge','獲得稱號　可用 {subtitle}','🏅 稱號獲得：{subtitle}勇者'],
+  ['thanks','感謝詞','感謝您的寶貴回饋，您的意見將幫助我們規劃更好的教師專業成長活動！',true],
+  ['adminEntry','管理員入口文字','⚙ 公會管理員入口']
+];
+const DEFAULT_TEXTS = Object.fromEntries(TEXT_FIELDS.map(f => [f[0], f[2]]));
+function T(k, vars = {}){
+  const t = (config && config.texts && config.texts[k] != null && config.texts[k] !== '') ? config.texts[k] : DEFAULT_TEXTS[k];
+  return String(t).replace(/\{(\w+)\}/g, (m, v) => vars[v] != null ? vars[v] : m);
+}
+function heroes(){
+  const list = T('heroes').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf(' '); return i > 0 ? {e:l.slice(0,i), n:l.slice(i+1).trim()} : {e:'🦸', n:l}; });
+  return list.length ? list : [{e:'🦸', n:'勇者'}];
+}
+const curHero = () => heroes()[hero] || heroes()[0];
 const TYPES = {radio:'單選',checkbox:'複選',scale:'線性量表',text:'簡答',textarea:'詳答'};
 const AGREE = {max:5,minLabel:'非常不同意',maxLabel:'非常同意'};
 
@@ -167,6 +198,7 @@ const DEFAULT_CONFIG = {
   info:'研習主題：正向管教知能\n研習日期：115年11月11日\n研習講師：陳素萍校長',
   intro:'感謝您參與本次教師研習！請依照實際參與經驗填寫回饋，作為學校未來規劃教師專業成長及校本課程之參考。預估填答時間：3～5分鐘。',
   isOpen:true,
+  texts:{},
   sections:[
     {id:'s1',icon:'🏰',title:'基本資料',desc:'請填寫基本資料，以利研習成果統計。',questions:[
       {id:'q1',type:'radio',title:'任教年段或職務',required:true,options:['低年級','中年級','高年級','科任教師','行政人員'],other:true}
@@ -212,15 +244,19 @@ function fanfare(){ [523,659,784,1047].forEach((f,i) => setTimeout(() => sfx(f,.
 function download(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 
 /* ---------- API ---------- */
+function netErr(e){
+  if(e instanceof TypeError) return new Error('無法連線到伺服器（請用 GitHub Pages 網址開啟，並確認 Apps Script 存取權為「所有人」）');
+  return e;
+}
 async function apiGet(action){
   if(!GAS_URL) return mock(action, {});
-  const r = await fetch(GAS_URL + '?action=' + action);
-  return r.json();
+  try{ const r = await fetch(GAS_URL + '?action=' + action); return await r.json(); }
+  catch(e){ throw netErr(e); }
 }
 async function apiPost(action, data){
   if(!GAS_URL) return mock(action, data);
-  const r = await fetch(GAS_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action, ...data})});
-  return r.json();
+  try{ const r = await fetch(GAS_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action, ...data})}); return await r.json(); }
+  catch(e){ throw netErr(e); }
 }
 function mock(action, d){
   switch(action){
@@ -228,6 +264,7 @@ function mock(action, d){
     case 'submit': { const rows = store('fb_rows') || []; rows.push({t:new Date().toISOString(), a:d.answers}); store('fb_rows', rows); return {ok:true}; }
     case 'login': return d.pw === LOCAL_PW ? {ok:true} : {ok:false, msg:'密碼錯誤'};
     case 'saveConfig': if(d.pw !== LOCAL_PW) return {ok:false, msg:'密碼錯誤'}; store('fb_config', d.config); return {ok:true};
+    case 'changePw': case 'forgotPw': case 'resetPw': return {ok:false, msg:'示範模式無法修改密碼（密碼固定為 ' + LOCAL_PW + '）'};
     case 'getStats': if(d.pw !== LOCAL_PW) return {ok:false, msg:'密碼錯誤'}; return {ok:true, rows:store('fb_rows') || []};
   }
   return {ok:false, msg:'未知動作'};
@@ -235,7 +272,7 @@ function mock(action, d){
 
 /* ---------- 畫面 ---------- */
 function render(){
-  const f = {loading:vLoading, title:vTitle, game:vGame, submitting:vBattle, victory:vVictory, login:vLogin, admin:vAdmin}[view];
+  const f = {forgot:vForgot, loading:vLoading, title:vTitle, game:vGame, submitting:vBattle, victory:vVictory, login:vLogin, admin:vAdmin}[view];
   $app.innerHTML = f();
 }
 function vLoading(){ return `<div class="battle pixel"><div class="trophy">🗺️</div><p>正在展開冒險地圖…</p></div>`; }
@@ -243,38 +280,38 @@ function vLoading(){ return `<div class="battle pixel"><div class="trophy">🗺�
 function vTitle(){
   const info = String(config.info||'').split('\n').filter(Boolean).map(l => `<div class="row">🔸 ${esc(l)}</div>`).join('');
   return `<div class="title-screen">
-    <div class="logo-sub pixel">⚔️ 教師研習回饋大冒險 ⚔️</div>
+    <div class="logo-sub pixel">${esc(T('topBanner'))}</div>
     <h1 class="game-title">${esc(config.title)}</h1>
     <div class="game-sub pixel">— ${esc(config.subtitle)} —</div>
     <div class="panel parch info">${info}${config.intro ? `<p>${nl(config.intro)}</p>` : ''}</div>
-    ${config.isOpen === false ? `<div class="closed pixel">🚫 公會告示：本問卷目前已關閉填答</div>` : `
-    <div class="choose pixel">— 選擇你的勇者 —</div>
-    <div class="heroes">${HEROES.map((h,i) => `<button class="hero ${hero===i?'on':''}" data-act="hero" data-i="${i}"><span class="e">${h.e}</span><span class="pixel">${h.n}</span></button>`).join('')}</div>
-    <button class="btn big" data-act="start">▶ 開始冒險</button>
+    ${config.isOpen === false ? `<div class="closed pixel">${esc(T('closedMsg'))}</div>` : `
+    <div class="choose pixel">${esc(T('chooseHero'))}</div>
+    <div class="heroes">${heroes().map((h,i) => `<button class="hero ${hero===i?'on':''}" data-act="hero" data-i="${i}"><span class="e">${esc(h.e)}</span><span class="pixel">${esc(h.n)}</span></button>`).join('')}</div>
+    <button class="btn big" data-act="start">${esc(T('startBtn'))}</button>
     <p class="muted pixel" style="margin-top:14px">共 ${config.sections.length} 個關卡・${allQs().length} 項任務</p>`}
-    <div style="margin-top:30px"><button class="link" data-act="goLogin">⚙ 公會管理員入口</button></div>
+    <div style="margin-top:30px"><button class="link" data-act="goLogin">${esc(T('adminEntry'))}</button></div>
     ${!GAS_URL ? `<p class="muted" style="font-size:12px">（示範模式：尚未設定 GAS_URL，資料只存在此瀏覽器）</p>` : ''}
   </div>`;
 }
 
 function vGame(){
-  const secs = config.sections, s = secs[stage], qs = allQs(), h = HEROES[hero];
+  const secs = config.sections, s = secs[stage], qs = allQs(), h = curHero();
   const done = qs.filter(isAnswered).length, pct = qs.length ? Math.round(done/qs.length*100) : 0;
   let n = 0; const no = {}; secs.forEach(sec => sec.questions.forEach(q => no[q.id] = ++n));
-  const map = secs.map((sec,i) => `<div class="node ${i<stage?'done':i===stage?'cur':''}" title="${esc(sec.title)}">${i<stage?'✔':esc(sec.icon||'⭐')}</div><div class="path ${i<stage?'done':''}"></div>`).join('') + `<div class="node boss" title="最終魔王">🐉</div>`;
+  const map = secs.map((sec,i) => `<div class="node ${i<stage?'done':i===stage?'cur':''}" title="${esc(sec.title)}">${i<stage?'✔':esc(sec.icon||'⭐')}</div><div class="path ${i<stage?'done':''}"></div>`).join('') + `<div class="node boss" title="最終魔王">${esc(T('bossIcon'))}</div>`;
   const last = stage === secs.length - 1;
   return `
   <div class="panel hud">
-    <div class="av">${h.e}</div>
-    <div class="meta"><div class="nm pixel">${h.n}　<span class="muted">任務進度 ${done}/${qs.length}</span></div><div class="exp"><i style="width:${pct}%"></i></div></div>
+    <div class="av">${esc(h.e)}</div>
+    <div class="meta"><div class="nm pixel">${esc(h.n)}<span class="muted" style="float:right;font-weight:400">任務 ${done}/${qs.length}</span></div><div class="exp"><i style="width:${pct}%"></i></div></div>
     <div class="lv pixel">Lv.${stage+1}</div>
   </div>
   <div class="map">${map}</div>
   <div class="banner"><span class="st pixel">STAGE ${stage+1} / ${secs.length}</span><h2>${esc(s.icon||'')} ${esc(s.title)}</h2>${s.desc ? `<p>${esc(s.desc)}</p>` : ''}</div>
   ${s.questions.map(q => vQuest(q, no[q.id])).join('') || '<div class="panel center">這個關卡沒有任務，直接前進吧！</div>'}
   <div class="navbar">
-    ${stage > 0 ? `<button class="btn ghost" data-act="prev">◀ 上一關</button>` : `<button class="btn ghost" data-act="home">🏠 回城鎮</button>`}
-    ${last ? `<button class="btn red big" data-act="submit">⚔️ 挑戰魔王・送出回饋</button>` : `<button class="btn big" data-act="next">前往下一關 ▶</button>`}
+    ${stage > 0 ? `<button class="btn ghost" data-act="prev">${esc(T('prevBtn'))}</button>` : `<button class="btn ghost" data-act="home">${esc(T('homeBtn'))}</button>`}
+    ${last ? `<button class="btn red big" data-act="submit">${esc(T('submitBtn'))}</button>` : `<button class="btn big" data-act="next">${esc(T('nextBtn'))}</button>`}
   </div>`;
 }
 
@@ -305,19 +342,19 @@ function vQuest(q, no){
 }
 
 function vBattle(){
-  return `<div class="battle"><div class="boss">🐉</div><div class="slash">⚔️</div><h2 class="pixel" style="color:var(--gold)">${HEROES[hero].n}正在與魔王激戰中…</h2><p class="muted">回饋資料傳送中，請稍候</p></div>`;
+  return `<div class="battle"><div class="boss">${esc(T('bossIcon'))}</div><div class="slash">⚔️</div><h2 class="pixel" style="color:var(--gold)">${esc(T('battleMsg',{hero:curHero().n}))}</h2><p class="muted">回饋資料傳送中，請稍候</p></div>`;
 }
 
 function vVictory(){
-  const h = HEROES[hero];
+  const h = curHero();
   return `<div class="victory">
     <div class="panel parch" style="padding:30px 20px">
       <div class="trophy">🏆</div>
-      <h1 class="pixel" style="margin:6px 0;font-size:34px">VICTORY！</h1>
-      <p style="font-size:18px">${h.e} ${h.n}成功擊敗「研習回饋魔王」！</p>
-      <div class="badge pixel">🏅 稱號獲得：${esc(config.subtitle||'研習')}勇者</div>
+      <h1 class="pixel" style="margin:6px 0;font-size:34px">${esc(T('victoryTitle'))}</h1>
+      <p style="font-size:18px">${esc(h.e)} ${esc(T('victoryMsg',{hero:h.n}))}</p>
+      <div class="badge pixel">${esc(T('badge',{subtitle:config.subtitle||'研習'}))}</div>
       <p>EXP <b>+${allQs().length * 10}</b>　｜　全部 ${config.sections.length} 關卡通關</p>
-      <p style="margin-top:16px">感謝您的寶貴回饋，您的意見將幫助我們規劃更好的教師專業成長活動！</p>
+      <p style="margin-top:16px">${nl(T('thanks'))}</p>
     </div>
     <button class="btn" data-act="home">🏠 回到城鎮</button>
   </div>`;
@@ -332,14 +369,32 @@ function vLogin(){
       <button class="btn ghost" data-act="home">返回</button>
       <button class="btn" data-act="login">進入管理室</button>
     </div>
+    <div style="margin-top:14px"><button class="link" data-act="goForgot">🔓 忘記密碼？</button></div>
+  </div>`;
+}
+
+function vForgot(){
+  if(!GAS_URL) return `<div class="panel" style="max-width:440px;margin:60px auto;text-align:center"><div style="font-size:56px">🔓</div><h2 class="pixel" style="color:var(--gold)">忘記密碼</h2><p>目前為示範模式，管理密碼是 <b>${LOCAL_PW}</b>。</p><button class="btn ghost" data-act="goLogin">返回登入</button></div>`;
+  return `<div class="panel" style="max-width:460px;margin:50px auto;text-align:center">
+    <div style="font-size:56px">🔓</div>
+    <h2 class="pixel" style="color:var(--gold);margin:6px 0">重設管理密碼</h2>
+    <p style="font-size:14px;text-align:left">① 按下方按鈕，系統會寄 6 位數驗證碼到<b>部署此問卷的 Google 帳號信箱</b>（10 分鐘內有效）。</p>
+    <button class="btn" data-act="sendCode">📨 寄送驗證碼</button>
+    <p id="sentTo" class="muted" style="font-size:13px"></p>
+    <p style="font-size:14px;text-align:left;margin-top:16px">② 輸入驗證碼與新密碼：</p>
+    <input id="rcode" class="inp" inputmode="numeric" maxlength="6" placeholder="6 位數驗證碼">
+    <input id="rpw1" type="password" class="inp" placeholder="新密碼（至少 4 個字元）" autocomplete="new-password">
+    <input id="rpw2" type="password" class="inp" placeholder="再輸入一次新密碼" autocomplete="new-password">
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center"><button class="btn ghost" data-act="goLogin">返回</button><button class="btn green" data-act="resetPw">重設密碼</button></div>
+    <p class="muted" style="font-size:12px;text-align:left;margin-top:18px">💡 收不到信？打開問卷的 Google 試算表，上方選單「🛡 研習問卷 → 重設管理密碼」也能直接重設。</p>
   </div>`;
 }
 
 /* ---------- 管理 ---------- */
 function vAdmin(){
   return `<div class="admin-head"><h2 class="pixel">⚙ 公會管理室</h2><div style="display:flex;gap:8px"><button class="btn ghost sm" data-act="home">👁 前台</button><button class="btn ghost sm" data-act="logout">登出</button></div></div>
-  <div class="tabs"><button class="tab ${admin.tab==='edit'?'on':''}" data-act="tab" data-t="edit">📜 編輯問卷</button><button class="tab ${admin.tab==='stats'?'on':''}" data-act="tab" data-t="stats">📊 統計結果</button></div>
-  ${admin.tab === 'edit' ? vEdit() : vStats()}`;
+  <div class="tabs">${[['edit','📜 編輯問卷'],['texts','💬 提示文字'],['stats','📊 統計結果'],['security','🔐 密碼']].map(([k,v]) => `<button class="tab ${admin.tab===k?'on':''}" data-act="tab" data-t="${k}">${v}</button>`).join('')}</div>
+  ${({edit:vEdit, texts:vTexts, stats:vStats, security:vSecurity})[admin.tab]()}`;
 }
 
 function vEdit(){
@@ -362,12 +417,36 @@ function vEdit(){
     <button class="btn sm" data-act="ed" data-op="addQ" data-s="${si}" style="margin-top:6px">＋ 新增題目</button>
   </div>`).join('')}
   <button class="btn ghost" data-act="ed" data-op="addSec">＋ 新增關卡</button>
-  <div class="savebar">
+  ${saveBar()}`;
+}
+function saveBar(){
+  return `<div class="savebar">
     <button class="btn green" data-act="save">💾 儲存並發布</button>
     <span class="sp"></span>
     <button class="btn ghost sm" data-act="exportJson">⬇ 匯出 JSON</button>
     <label class="btn ghost sm" style="margin:0;color:#fff">⬆ 匯入 JSON<input type="file" accept=".json,application/json" id="importFile" hidden></label>
     <button class="btn red sm" data-act="resetDefault">↺ 還原預設</button>
+  </div>`;
+}
+
+function vTexts(){
+  const tx = admin.draft.texts || {};
+  return `<div class="panel"><h3 class="pixel" style="margin:0;color:var(--gold)">💬 介面提示文字</h3>
+    <p class="muted" style="margin:4px 0 0">修改填答畫面上的按鈕、提示與通關文字。留白＝使用預設值；<code>{lv}</code> <code>{n}</code> <code>{hero}</code> <code>{subtitle}</code> 會自動代入。</p>
+    ${TEXT_FIELDS.map(([k,label,def,multi]) => `<label>${esc(label)} <button class="link" style="font-size:12px" data-act="resetText" data-k="${k}">↺ 預設</button>
+      ${multi ? `<textarea class="inp" rows="${k==='heroes'?4:2}" data-tx="${k}" placeholder="${esc(def)}">${esc(tx[k]||'')}</textarea>` : `<input class="inp" data-tx="${k}" placeholder="${esc(def)}" value="${esc(tx[k]||'')}">`}</label>`).join('')}
+  </div>
+  ${saveBar()}`;
+}
+
+function vSecurity(){
+  return `<div class="panel" style="max-width:480px">
+    <h3 class="pixel" style="margin:0;color:var(--gold)">🔐 修改管理密碼</h3>
+    <label>目前密碼<input id="opw" type="password" class="inp" autocomplete="current-password"></label>
+    <label>新密碼（至少 4 個字元）<input id="npw1" type="password" class="inp" autocomplete="new-password"></label>
+    <label>再輸入一次新密碼<input id="npw2" type="password" class="inp" autocomplete="new-password"></label>
+    <button class="btn green" data-act="changePw" style="margin-top:16px">💾 更新密碼</button>
+    <p class="muted" style="font-size:13px;margin-top:16px">忘記密碼時，可在登入畫面按「忘記密碼？」寄驗證碼到部署者信箱，或在試算表選單「🛡 研習問卷 → 重設管理密碼」重設。</p>
   </div>`;
 }
 
@@ -521,7 +600,7 @@ function checkStage(){
   if(!miss.length) return true;
   miss.forEach(q => { const el = document.getElementById('Q_' + q.id); if(el){ el.classList.remove('miss'); void el.offsetWidth; el.classList.add('miss'); } });
   const first = document.getElementById('Q_' + miss[0].id); if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
-  toast(`⚠️ 還有 ${miss.length} 個必填任務未完成！`); sfx(160, .25, 'sawtooth');
+  toast(T('missWarn',{n:miss.length})); sfx(160, .25, 'sawtooth');
   return false;
 }
 async function submitAll(){
@@ -540,7 +619,7 @@ async function submitAll(){
     const [r] = await Promise.all([apiPost('submit', {answers:out, meta}), sleep(1400)]);
     if(!r.ok) throw new Error(r.msg || '送出失敗');
     view = 'victory'; render(); fanfare(); sparkle();
-  }catch(e){ view = 'game'; render(); toast('❌ ' + e.message + '，請再試一次'); }
+  }catch(e){ view = 'game'; render(); toast('❌ ' + e.message + '　您的答案仍保留，可再按一次送出'); }
 }
 function sparkle(){
   const icons = ['⭐','✨','🪙','💎','🎉'];
@@ -556,7 +635,7 @@ function keepScroll(fn){ const y = window.scrollY; fn(); window.scrollTo(0, y); 
 const actions = {
   hero: (el,d) => { hero = +d.i; sfx(880); render(); },
   start: () => {
-    if(hero == null){ toast('🧭 請先選擇一位勇者！'); return; }
+    if(hero == null){ toast(T('pickHeroWarn')); return; }
     answers = {}; others = {}; stage = 0; view = 'game'; sfx(523); render(); window.scrollTo(0,0);
   },
   pick: (el,d) => { const q = findQ(d.q); answers[q.id] = optsOf(q)[+d.i]; sfx(740,.05); keepScroll(render); },
@@ -566,7 +645,7 @@ const actions = {
     answers[q.id] = optsOf(q).filter(x => cur.has(x)); sfx(740,.05); keepScroll(render);
   },
   scale: (el,d) => { answers[d.q] = +d.v; sfx(400 + (+d.v)*90, .07); keepScroll(render); },
-  next: () => { if(!checkStage()) return; stage++; [523,784].forEach((f,i) => setTimeout(() => sfx(f,.12), i*110)); render(); window.scrollTo(0,0); toast(`🎉 關卡完成！升級為 Lv.${stage+1}`); },
+  next: () => { if(!checkStage()) return; stage++; [523,784].forEach((f,i) => setTimeout(() => sfx(f,.12), i*110)); render(); window.scrollTo(0,0); toast(T('stageClear',{lv:stage+1})); },
   prev: () => { stage--; render(); window.scrollTo(0,0); },
   submit: () => { if(checkStage()) submitAll(); },
   home: () => { document.querySelectorAll('.spark').forEach(s => s.remove()); view = 'title'; answers = {}; others = {}; stage = 0; render(); window.scrollTo(0,0); },
@@ -583,6 +662,31 @@ const actions = {
   logout: () => { admin.pw = null; view = 'title'; render(); },
   tab: (el,d) => { admin.tab = d.t; if(d.t === 'stats' && !admin.rows) loadStats(); else render(); },
   ed: (el,d) => edOp(d),
+  resetText: (el,d,e) => { e.preventDefault(); if(admin.draft.texts) delete admin.draft.texts[d.k]; keepScroll(render); },
+  goForgot: () => { view = 'forgot'; render(); },
+  sendCode: async (el) => {
+    el.disabled = true; el.textContent = '寄送中…';
+    try{ const r = await apiPost('forgotPw', {}); if(!r.ok) throw new Error(r.msg); document.getElementById('sentTo').textContent = '✅ 已寄到 ' + r.email + '，請收信（也看看垃圾郵件匣）'; toast('📨 驗證碼已寄出'); }
+    catch(e){ toast('❌ ' + e.message); }
+    el.disabled = false; el.textContent = '📨 重新寄送';
+  },
+  resetPw: async (el) => {
+    const code = document.getElementById('rcode').value.trim(), p1 = document.getElementById('rpw1').value, p2 = document.getElementById('rpw2').value;
+    if(!/^\d{6}$/.test(code)) return toast('請輸入 6 位數驗證碼');
+    if(p1.length < 4) return toast('新密碼至少 4 個字元');
+    if(p1 !== p2) return toast('兩次新密碼不一致');
+    el.disabled = true;
+    try{ const r = await apiPost('resetPw', {code, newPw:p1}); if(!r.ok) throw new Error(r.msg); fanfare(); toast('✅ 密碼已重設，請用新密碼登入'); view = 'login'; render(); }
+    catch(e){ toast('❌ ' + e.message); el.disabled = false; }
+  },
+  changePw: async (el) => {
+    const o = document.getElementById('opw').value, p1 = document.getElementById('npw1').value, p2 = document.getElementById('npw2').value;
+    if(p1.length < 4) return toast('新密碼至少 4 個字元');
+    if(p1 !== p2) return toast('兩次新密碼不一致');
+    el.disabled = true;
+    try{ const r = await apiPost('changePw', {pw:o, newPw:p1}); if(!r.ok) throw new Error(r.msg); admin.pw = p1; fanfare(); toast('✅ 密碼已更新'); render(); }
+    catch(e){ toast('❌ ' + e.message); el.disabled = false; }
+  },
   save: (el) => saveConfig(el),
   exportJson: () => download('問卷設定.json', JSON.stringify(admin.draft, null, 2), 'application/json'),
   resetDefault: () => { if(!confirm('確定還原為預設問卷？（需按「儲存並發布」才會生效）')) return; admin.draft = clone(DEFAULT_CONFIG); render(); },
@@ -599,6 +703,7 @@ document.addEventListener('input', e => {
   if(el.dataset.ans === 'text') answers[el.dataset.q] = el.value;
   else if(el.dataset.ans === 'other') others[el.dataset.q] = el.value;
   else if(el.dataset.ed) setEd(el.dataset.ed, el);
+  else if(el.dataset.tx){ admin.draft.texts = admin.draft.texts || {}; admin.draft.texts[el.dataset.tx] = el.value; }
 });
 document.addEventListener('change', e => {
   if(e.target.id !== 'importFile' || !e.target.files[0]) return;
