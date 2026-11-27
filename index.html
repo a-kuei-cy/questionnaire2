@@ -151,10 +151,9 @@ summary{cursor:pointer;color:var(--gold)}
 <script>
 /* ======================================================
    設定：部署 Google Apps Script 後，把網址貼在這裡
-   留空 = 本機示範模式（資料存在瀏覽器，管理密碼 admin）
+   所有問卷設定、提示文字、回應資料都只存在 Google 試算表
    ====================================================== */
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyiUEVRUzpQmAEn2ioNvxDiZUMh3msNE-34NSFk6QtkLXJbAgN-viT1q38MqX4wdBoQVQ/exec';
-const LOCAL_PW = 'admin';
 
 const OTHER = '其他';
 /* ---------- 可線上編輯的提示文字（{變數} 會自動代入） ---------- */
@@ -223,7 +222,7 @@ const DEFAULT_CONFIG = {
 };
 
 /* ---------- 狀態 ---------- */
-let config = null, answers = {}, others = {}, stage = 0, hero = null, view = 'loading';
+let offlineMsg = '', cloudEmpty = false, config = null, answers = {}, others = {}, stage = 0, hero = null, view = 'loading';
 const admin = {pw:null, tab:'edit', draft:null, rows:null, loading:false};
 
 /* ---------- 工具 ---------- */
@@ -236,7 +235,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const optsOf = q => [...(q.options||[]), ...(q.other ? [OTHER] : [])];
 const allQs = (cfg = config) => cfg.sections.flatMap(s => s.questions);
 const findQ = id => allQs().find(q => q.id === id);
-function store(k, v){ try{ if(v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+try{ localStorage.removeItem('fb_config'); localStorage.removeItem('fb_rows'); }catch(e){}   // 清除舊版本機資料
 function toast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
 let actx;
 function sfx(f = 660, d = .08, type = 'square'){ try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f; g.gain.value = .04; o.connect(g); g.connect(actx.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d); o.stop(actx.currentTime + d); }catch(e){} }
@@ -249,31 +248,29 @@ function netErr(e){
   return e;
 }
 async function apiGet(action){
-  if(!GAS_URL) return mock(action, {});
-  try{ const r = await fetch(GAS_URL + '?action=' + action); return await r.json(); }
+  if(!GAS_URL) throw new Error('尚未設定 GAS_URL');
+  try{ const r = await fetch(GAS_URL + '?action=' + action + '&t=' + Date.now(), {cache:'no-store'}); return await r.json(); }
   catch(e){ throw netErr(e); }
 }
 async function apiPost(action, data){
-  if(!GAS_URL) return mock(action, data);
+  if(!GAS_URL) throw new Error('尚未設定 GAS_URL');
   try{ const r = await fetch(GAS_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action, ...data})}); return await r.json(); }
   catch(e){ throw netErr(e); }
-}
-function mock(action, d){
-  switch(action){
-    case 'getConfig': return {ok:true, config:store('fb_config')};
-    case 'submit': { const rows = store('fb_rows') || []; rows.push({t:new Date().toISOString(), a:d.answers}); store('fb_rows', rows); return {ok:true}; }
-    case 'login': return d.pw === LOCAL_PW ? {ok:true} : {ok:false, msg:'密碼錯誤'};
-    case 'saveConfig': if(d.pw !== LOCAL_PW) return {ok:false, msg:'密碼錯誤'}; store('fb_config', d.config); return {ok:true};
-    case 'changePw': case 'forgotPw': case 'resetPw': return {ok:false, msg:'示範模式無法修改密碼（密碼固定為 ' + LOCAL_PW + '）'};
-    case 'getStats': if(d.pw !== LOCAL_PW) return {ok:false, msg:'密碼錯誤'}; return {ok:true, rows:store('fb_rows') || []};
-  }
-  return {ok:false, msg:'未知動作'};
 }
 
 /* ---------- 畫面 ---------- */
 function render(){
-  const f = {forgot:vForgot, loading:vLoading, title:vTitle, game:vGame, submitting:vBattle, victory:vVictory, login:vLogin, admin:vAdmin}[view];
+  const f = {offline:vOffline, forgot:vForgot, loading:vLoading, title:vTitle, game:vGame, submitting:vBattle, victory:vVictory, login:vLogin, admin:vAdmin}[view];
   $app.innerHTML = f();
+}
+function vOffline(){
+  return `<div class="panel" style="max-width:480px;margin:60px auto;text-align:center">
+    <div style="font-size:60px">🌩️</div>
+    <h2 class="pixel" style="color:var(--gold);margin:6px 0">無法連線雲端試算表</h2>
+    <p style="font-size:14px;text-align:left">${esc(offlineMsg)}</p>
+    <p class="muted" style="font-size:13px;text-align:left">請用 GitHub Pages 網址開啟（不要用聊天 App 的檔案預覽），並確認 Apps Script 部署的存取權為「所有人」。</p>
+    <button class="btn" data-act="retry">🔄 重新連線</button>
+  </div>`;
 }
 function vLoading(){ return `<div class="battle pixel"><div class="trophy">🗺️</div><p>正在展開冒險地圖…</p></div>`; }
 
@@ -290,7 +287,6 @@ function vTitle(){
     <button class="btn big" data-act="start">${esc(T('startBtn'))}</button>
     <p class="muted pixel" style="margin-top:14px">共 ${config.sections.length} 個關卡・${allQs().length} 項任務</p>`}
     <div style="margin-top:30px"><button class="link" data-act="goLogin">${esc(T('adminEntry'))}</button></div>
-    ${!GAS_URL ? `<p class="muted" style="font-size:12px">（示範模式：尚未設定 GAS_URL，資料只存在此瀏覽器）</p>` : ''}
   </div>`;
 }
 
@@ -374,7 +370,6 @@ function vLogin(){
 }
 
 function vForgot(){
-  if(!GAS_URL) return `<div class="panel" style="max-width:440px;margin:60px auto;text-align:center"><div style="font-size:56px">🔓</div><h2 class="pixel" style="color:var(--gold)">忘記密碼</h2><p>目前為示範模式，管理密碼是 <b>${LOCAL_PW}</b>。</p><button class="btn ghost" data-act="goLogin">返回登入</button></div>`;
   return `<div class="panel" style="max-width:460px;margin:50px auto;text-align:center">
     <div style="font-size:56px">🔓</div>
     <h2 class="pixel" style="color:var(--gold);margin:6px 0">重設管理密碼</h2>
@@ -392,8 +387,9 @@ function vForgot(){
 
 /* ---------- 管理 ---------- */
 function vAdmin(){
-  return `<div class="admin-head"><h2 class="pixel">⚙ 公會管理室</h2><div style="display:flex;gap:8px"><button class="btn ghost sm" data-act="home">👁 前台</button><button class="btn ghost sm" data-act="logout">登出</button></div></div>
+  return `<div class="admin-head"><h2 class="pixel">⚙ 公會管理室 <span class="tag" style="vertical-align:middle;background:var(--green)">☁ 資料存於 Google 試算表</span></h2><div style="display:flex;gap:8px"><button class="btn ghost sm" data-act="home">👁 前台</button><button class="btn ghost sm" data-act="logout">登出</button></div></div>
   <div class="tabs">${[['edit','📜 編輯問卷'],['texts','💬 提示文字'],['stats','📊 統計結果'],['security','🔐 密碼']].map(([k,v]) => `<button class="tab ${admin.tab===k?'on':''}" data-act="tab" data-t="${k}">${v}</button>`).join('')}</div>
+  ${cloudEmpty ? `<div class="closed" style="max-width:none;margin:14px 0 0">⚠️ 雲端試算表尚未儲存過問卷，目前顯示預設內容。請確認後按「💾 儲存並發布」。</div>` : ''}
   ${({edit:vEdit, texts:vTexts, stats:vStats, security:vSecurity})[admin.tab]()}`;
 }
 
@@ -511,7 +507,9 @@ async function saveConfig(btn){
   try{
     const r = await apiPost('saveConfig', {pw:admin.pw, config:D});
     if(!r.ok) throw new Error(r.msg || '儲存失敗');
-    config = clone(D); fanfare(); toast('✅ 問卷已發布！');
+    const chk = await apiGet('getConfig');
+    if(!chk.ok || JSON.stringify(chk.config) !== JSON.stringify(D)) throw new Error('已送出但雲端讀回不一致，請重新整理確認');
+    config = clone(D); cloudEmpty = false; fanfare(); toast('✅ 已存入 Google 試算表並發布！');
   }catch(e){ toast('❌ ' + e.message); }
   btn.disabled = false; btn.textContent = '💾 儲存並發布';
 }
@@ -659,6 +657,7 @@ const actions = {
       admin.pw = pw; admin.draft = clone(config); admin.tab = 'edit'; admin.rows = null; view = 'admin'; fanfare(); render();
     }catch(e){ toast('❌ ' + e.message); el.disabled = false; sfx(160,.25,'sawtooth'); }
   },
+  retry: () => loadConfig(),
   logout: () => { admin.pw = null; view = 'title'; render(); },
   tab: (el,d) => { admin.tab = d.t; if(d.t === 'stats' && !admin.rows) loadStats(); else render(); },
   ed: (el,d) => edOp(d),
@@ -720,15 +719,20 @@ document.addEventListener('change', e => {
 document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'pw') document.querySelector('[data-act="login"]')?.click(); });
 
 /* ---------- 啟動 ---------- */
-(async function init(){
-  render();
+async function loadConfig(){
+  view = 'loading'; render();
   try{
     const r = await apiGet('getConfig');
-    config = (r && r.ok && r.config) ? r.config : clone(DEFAULT_CONFIG);
-  }catch(e){
-    config = clone(DEFAULT_CONFIG); toast('⚠️ 無法連線伺服器，顯示預設問卷');
-  }
-  view = 'title'; render();
+    if(!r || !r.ok) throw new Error((r && r.msg) || '伺服器回應錯誤');
+    cloudEmpty = !r.config;
+    config = r.config || clone(DEFAULT_CONFIG);
+    view = 'title';
+  }catch(e){ offlineMsg = e.message; view = 'offline'; }
+  render();
+}
+(async function init(){
+  render();
+  await loadConfig();
 })();
 </script>
 </body>
