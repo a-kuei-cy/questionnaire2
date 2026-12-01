@@ -176,7 +176,7 @@ const TEXT_FIELDS = [
   ['victoryMsg','通關訊息　可用 {hero}','{hero}成功擊敗「研習回饋魔王」！'],
   ['badge','獲得稱號　可用 {subtitle}','🏅 稱號獲得：{subtitle}勇者'],
   ['thanks','感謝詞','感謝您的寶貴回饋，您的意見將幫助我們規劃更好的教師專業成長活動！',true],
-  ['adminEntry','管理員入口文字','⚙ 公會管理員入口']
+  ['adminEntry','管理員入口文字','⚙ 管理員入口']
 ];
 const DEFAULT_TEXTS = Object.fromEntries(TEXT_FIELDS.map(f => [f[0], f[2]]));
 function T(k, vars = {}){
@@ -387,7 +387,7 @@ function vForgot(){
 
 /* ---------- 管理 ---------- */
 function vAdmin(){
-  return `<div class="admin-head"><h2 class="pixel">⚙ 公會管理室 <span class="tag" style="vertical-align:middle;background:var(--green)">☁ 資料存於 Google 試算表</span></h2><div style="display:flex;gap:8px"><button class="btn ghost sm" data-act="home">👁 前台</button><button class="btn ghost sm" data-act="logout">登出</button></div></div>
+  return `<div class="admin-head"><h2 class="pixel">⚙ 管理室 <span class="tag" style="vertical-align:middle;background:var(--green)">☁ 資料存於 Google 試算表</span></h2><div style="display:flex;gap:8px"><button class="btn ghost sm" data-act="home">👁 前台</button><button class="btn ghost sm" data-act="logout">登出</button></div></div>
   <div class="tabs">${[['edit','📜 編輯問卷'],['texts','💬 提示文字'],['stats','📊 統計結果'],['security','🔐 密碼']].map(([k,v]) => `<button class="tab ${admin.tab===k?'on':''}" data-act="tab" data-t="${k}">${v}</button>`).join('')}</div>
   ${cloudEmpty ? `<div class="closed" style="max-width:none;margin:14px 0 0">⚠️ 雲端試算表尚未儲存過問卷，目前顯示預設內容。請確認後按「💾 儲存並發布」。</div>` : ''}
   ${({edit:vEdit, texts:vTexts, stats:vStats, security:vSecurity})[admin.tab]()}`;
