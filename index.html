@@ -176,7 +176,7 @@ const TEXT_FIELDS = [
   ['victoryMsg','通關訊息　可用 {hero}','{hero}成功擊敗「研習回饋魔王」！'],
   ['badge','獲得稱號　可用 {subtitle}','🏅 稱號獲得：{subtitle}勇者'],
   ['thanks','感謝詞','感謝您的寶貴回饋，您的意見將幫助我們規劃更好的教師專業成長活動！',true],
-  ['adminEntry','管理員入口文字','⚙ 管理員入口']
+  ['adminEntry','管理員入口文字','⚙ 公會管理員入口']
 ];
 const DEFAULT_TEXTS = Object.fromEntries(TEXT_FIELDS.map(f => [f[0], f[2]]));
 function T(k, vars = {}){
@@ -539,6 +539,15 @@ function vStats(){
       <div class="kpi"><b style="font-size:17px;line-height:2.4">${esc(lastT)}</b>最近一筆</div>
     </div>
     <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn sm" data-act="reloadStats">🔄 重新整理</button><button class="btn ghost sm" data-act="csv" ${rows.length?'':'disabled'}>⬇ 下載 CSV</button></div>
+  </div>
+  <div class="panel" style="border-color:#000;box-shadow:0 0 0 3px var(--red),6px 6px 0 3px #0009">
+    <h3 class="pixel" style="margin:0;color:#ff8a8d">🧹 重置統計結果</h3>
+    <p class="muted" style="margin:4px 0 10px">新的一場研習開始前，可清空回應重新統計。問卷題目與提示文字不受影響。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn sm" data-act="clearStats" data-mode="archive" ${rows.length?'':'disabled'}>📦 備份後清除（建議）</button>
+      <button class="btn red sm" data-act="clearStats" data-mode="delete" ${rows.length?'':'disabled'}>🗑 永久清除</button>
+    </div>
+    <p class="muted" style="font-size:12px;margin:10px 0 0">「備份後清除」會在試算表另存一個「回應備份_日期時間」工作表，資料可找回；「永久清除」無法復原。</p>
   </div>`;
   if(!rows.length) return html + `<div class="panel center">🕸️ 目前還沒有勇者完成冒險</div>`;
   if(scaleAvgs.length){
@@ -690,6 +699,19 @@ const actions = {
   exportJson: () => download('問卷設定.json', JSON.stringify(admin.draft, null, 2), 'application/json'),
   resetDefault: () => { if(!confirm('確定還原為預設問卷？（需按「儲存並發布」才會生效）')) return; admin.draft = clone(DEFAULT_CONFIG); render(); },
   reloadStats: () => loadStats(),
+  clearStats: async (el,d) => {
+    const n = (admin.rows||[]).length, del = d.mode === 'delete';
+    const word = prompt(`${del ? '⚠️ 永久清除（無法復原）' : '📦 備份後清除'}\n\n將清除 ${n} 筆回應資料。\n請輸入「清除」兩字確認：`);
+    if(word === null) return;
+    if(word.trim() !== '清除') return toast('未輸入「清除」，已取消');
+    el.disabled = true;
+    try{
+      const r = await apiPost('clearStats', {pw:admin.pw, mode:d.mode});
+      if(!r.ok) throw new Error(r.msg || '清除失敗');
+      toast(r.backup ? `✅ 已清除 ${r.n} 筆，備份於「${r.backup}」` : `✅ 已永久清除 ${r.n} 筆`);
+      await loadStats();
+    }catch(e){ toast('❌ ' + e.message); el.disabled = false; }
+  },
   csv: () => exportCsv()
 };
 
